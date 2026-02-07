@@ -1,0 +1,1907 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="أكاديمية QAS Figures - تعلم التداول الاحترافي وحقق أرباحاً متسقة مع خبراء الأسواق المالية">
+    <meta name="keywords" content="تداول, فوركس, أسهم, عملات رقمية, أكاديمية تداول, تعليم تداول">
+    <title>QAS Figures | أكاديمية التداول الاحترافي</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-black: #050505;
+            --secondary-black: #0a0a0f;
+            --dark-blue: #0a0f1a;
+            --navy-blue: #141b2d;
+            --profit-green: #00ff88;
+            --profit-green-glow: rgba(0, 255, 136, 0.5);
+            --accent-cyan: #00d4ff;
+            --accent-purple: #a855f7;
+            --gold: #ffd700;
+            --text-white: #ffffff;
+            --text-gray: #8892b0;
+            --text-light: #ccd6f6;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: var(--primary-black);
+            color: var(--text-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(ellipse at 20% 20%, rgba(0, 255, 136, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(168, 85, 247, 0.08) 0%, transparent 60%),
+                var(--primary-black);
+        }
+
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--profit-green);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float-particle 15s infinite;
+            box-shadow: 0 0 10px var(--profit-green);
+        }
+
+        @keyframes float-particle {
+            0%, 100% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.3;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Animations */
+        @keyframes glow-pulse {
+            0%, 100% { box-shadow: 0 0 20px var(--profit-green-glow), 0 0 40px var(--profit-green-glow); }
+            50% { box-shadow: 0 0 30px var(--profit-green-glow), 0 0 60px var(--profit-green-glow); }
+        }
+
+        @keyframes text-shine {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes rotate-gradient {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes border-glow {
+            0%, 100% { border-color: rgba(0, 255, 136, 0.3); }
+            50% { border-color: rgba(0, 255, 136, 0.8); }
+        }
+
+        @keyframes slide-in-right {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slide-in-left {
+            from {
+                opacity: 0;
+                transform: translateX(-100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes scale-in {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes counter-pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(5, 5, 5, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 255, 136, 0.1);
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            padding: 10px 0;
+            background: rgba(5, 5, 5, 0.95);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--profit-green), var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            display: inline-block;
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--profit-green), var(--accent-cyan));
+            border-radius: 2px;
+            animation: glow-pulse 2s infinite;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-gray);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--profit-green), var(--accent-cyan));
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--profit-green);
+            text-shadow: 0 0 20px var(--profit-green-glow);
+        }
+
+        .nav-links a:hover::before {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: linear-gradient(135deg, var(--profit-green), var(--accent-cyan));
+            color: var(--primary-black);
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 800;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px var(--profit-green-glow);
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 30px var(--profit-green-glow);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-white);
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 120px 30px 80px;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 1000px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid var(--profit-green);
+            color: var(--profit-green);
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 40px;
+            animation: glow-pulse 2s infinite;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-badge::before {
+            content: '🔥';
+            animation: pulse 1s infinite;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--profit-green) 0%, var(--accent-cyan) 50%, var(--accent-purple) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% auto;
+            animation: text-shine 3s linear infinite;
+        }
+
+        .hero-subtitle {
+            font-size: 1.4rem;
+            color: var(--text-gray);
+            margin-bottom: 50px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.8;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 20px 30px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(0, 255, 136, 0.2);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .stat-item:nth-child(2) { animation-delay: 0.5s; }
+        .stat-item:nth-child(3) { animation-delay: 1s; }
+
+        .stat-item:hover {
+            transform: translateY(-10px);
+            border-color: var(--profit-green);
+            box-shadow: 0 10px 40px rgba(0, 255, 136, 0.2);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--profit-green), var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: block;
+            animation: counter-pulse 2s infinite;
+        }
+
+        .stat-label {
+            color: var(--text-gray);
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            background: linear-gradient(135deg, var(--profit-green), var(--accent-cyan));
+            color: var(--primary-black);
+            padding: 20px 60px;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: 900;
+            text-decoration: none;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 30px var(--profit-green-glow);
+            position: relative;
+            overflow: hidden;
+            border: none;
+            cursor: pointer;
+            animation: glow-pulse 2s infinite;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 50px var(--profit-green-glow);
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button::after {
+            content: '←';
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .cta-button:hover::after {
+            transform: translateX(-5px);
+        }
+
+        .hero-trust {
+            margin-top: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .trust-text {
+            color: var(--text-gray);
+            font-size: 1rem;
+        }
+
+        .trust-flags {
+            display: flex;
+            gap: 15px;
+        }
+
+        .trust-flag {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            border: 1px solid rgba(0, 255, 136, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .trust-flag:hover {
+            transform: translateY(-5px);
+            border-color: var(--profit-green);
+            box-shadow: 0 5px 20px rgba(0, 255, 136, 0.3);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 120px 30px;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-label {
+            display: inline-block;
+            color: var(--profit-green);
+            font-weight: 800;
+            font-size: 1rem;
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            position: relative;
+        }
+
+        .section-label::before,
+        .section-label::after {
+            content: '◆';
+            margin: 0 15px;
+            color: var(--accent-cyan);
+            font-size: 0.7rem;
+            vertical-align: middle;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 900;
+            margin-bottom: 25px;
+            line-height: 1.3;
+        }
+
+        .section-subtitle {
+            color: var(--text-gray);
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* About Section */
+        .about {
+            position: relative;
+        }
+
+        .about-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-image-wrapper {
+            position: relative;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.2), rgba(0, 212, 255, 0.2));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 1;
+        }
+
+        .about-image:hover::before {
+            opacity: 1;
+        }
+
+        .glow-border {
+            position: absolute;
+            inset: -3px;
+            background: linear-gradient(135deg, var(--profit-green), var(--accent-cyan), var(--accent-purple));
+            border-radius: 33px;
+            z-index: -1;
+            opacity: 0.5;
+            filter: blur(10px);
+            animation: glow-pulse 3s infinite;
+        }
+
+        .about-content h3 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, var(--profit-green), var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .about-content p {
+            color: var(--text-light);
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+            line-height: 2;
+        }
+
+        .about-features {
+            list-style: none;
+            margin-top: 40px;
+            display: grid;
+            gap: 20px;
+        }
+
+        .about-features li {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            color: var(--text-white);
+            font-size: 1.1rem;
+            padding: 15px 20px;
+            background: rgba(0, 255, 136, 0.05);
+            border-radius: 15px;
+            border: 1px solid rgba(0, 255, 136, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .about-features li:hover {
+            background: rgba(0, 255, 136, 0.1);
+            border-color: var(--profit-green);
+            transform: translateX(-10px);
+        }
+
+        .about-features li::before {
+            content: '✓';
+            width: 35px;
+            height: 35px;
+            background: linear-gradient(135deg, var(--profit-green), var(--accent-cyan));
+            color: var(--primary-black);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            flex-shrink: 0;
+            font-size: 1.2rem;
+        }
+
+        /* Features Section */
+        .features-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(0, 255, 136, 0.1);
+            border-radius: 25px;
+            padding: 50px 35px;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--profit-green), var(--accent-cyan), var(--accent-purple));
+            transform: scaleX(0);
+            transition: transform 0.5s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            border-color: rgba(0, 255, 136, 0.3);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4), 0 0 40px rgba(0, 255, 136, 0.1);
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.1), rgba(0, 212, 255, 0.1));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            border: 1px solid rgba(0, 255, 136, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1) rotate(5deg);
+            background: linear-gradient(135deg, var(--profit-green), var(--accent-cyan));
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--text-white);
+            transition: color 0.3s ease;
+        }
+
+        .feature-card:hover h3 {
+            color: var(--profit-green);
+        }
+
+        .feature-card p {
+            color: var(--text-gray);
+            line-height: 1.9;
+            font-size: 1.05rem;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            position: relative;
+        }
+
+        .testimonials-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 35px;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(0, 255, 136, 0.15);
+            border-radius: 30px;
+            padding: 45px;
+            position: relative;
+            backdrop-filter: blur(20px);
+            transition: all 0.5s ease;
+            overflow: hidden;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 8rem;
+            color: var(--profit-green);
+            opacity: 0.1;
+            font-family: serif;
+            line-height: 1;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--profit-green);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3), 0 0 30px rgba(0, 255, 136, 0.1);
+        }
+
+        .testimonial-text {
+            color: var(--text-light);
+            font-size: 1.15rem;
+            margin-bottom: 30px;
+            line-height: 2;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .author-avatar {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--profit-green), var(--accent-cyan));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            color: var(--primary-black);
+            font-size: 1.5rem;
+            box-shadow: 0 5px 20px rgba(0, 255, 136, 0.3);
+        }
+
+        .author-info h4 {
+            color: var(--text-white);
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .author-info span {
+            color: var(--accent-cyan);
+            font-size: 0.95rem;
+        }
+
+        .testimonial-profit {
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 1px solid rgba(0, 255, 136, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .profit-label {
+            color: var(--text-gray);
+            font-size: 1rem;
+        }
+
+        .profit-value {
+            color: var(--profit-green);
+            font-weight: 900;
+            font-size: 1.4rem;
+            text-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+        }
+
+        /* Offer Section */
+        .offer {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .offer-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .offer-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #ff4757, #ff6348);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: 900;
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+            animation: pulse 1.5s infinite;
+            box-shadow: 0 10px 30px rgba(255, 71, 87, 0.4);
+        }
+
+        .offer-title {
+            font-size: clamp(2rem, 5vw, 3rem);
+            margin-bottom: 25px;
+            text-shadow: 0 0 40px rgba(255, 71, 87, 0.3);
+        }
+
+        .offer-subtitle {
+            color: var(--text-gray);
+            font-size: 1.3rem;
+            margin-bottom: 50px;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+        }
+
+        .countdown-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 2px solid rgba(0, 255, 136, 0.2);
+            border-radius: 25px;
+            padding: 35px 45px;
+            min-width: 130px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .countdown-item::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .countdown-item:hover {
+            transform: scale(1.1);
+            border-color: var(--profit-green);
+            box-shadow: 0 10px 40px rgba(0, 255, 136, 0.2);
+        }
+
+        .countdown-item:hover::before {
+            opacity: 1;
+        }
+
+        .countdown-value {
+            font-size: 4rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--profit-green), var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: block;
+            line-height: 1;
+            animation: counter-pulse 1s ease;
+        }
+
+        .countdown-label {
+            color: var(--text-gray);
+            font-size: 1.1rem;
+            margin-top: 15px;
+            display: block;
+        }
+
+        .offer-features {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .offer-feature {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-light);
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .offer-feature::before {
+            content: '✓';
+            width: 30px;
+            height: 30px;
+            background: var(--profit-green);
+            color: var(--primary-black);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 0.9rem;
+        }
+
+        /* Pricing Section */
+        .pricing-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 2px solid rgba(0, 255, 136, 0.2);
+            border-radius: 40px;
+            padding: 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+            transition: all 0.5s ease;
+        }
+
+        .pricing-card:hover {
+            border-color: var(--profit-green);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4), 0 0 50px rgba(0, 255, 136, 0.1);
+        }
+
+        .pricing-card::before {
+            content: 'الأكثر مبيعاً';
+            position: absolute;
+            top: 30px;
+            left: -50px;
+            background: linear-gradient(135deg, var(--profit-green), var(--accent-cyan));
+            color: var(--primary-black);
+            padding: 12px 60px;
+            font-weight: 900;
+            font-size: 1rem;
+            transform: rotate(-45deg);
+            box-shadow: 0 5px 20px rgba(0, 255, 136, 0.3);
+        }
+
+        .popular-tag {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--profit-green), var(--accent-cyan), var(--accent-purple));
+        }
+
+        .pricing-name {
+            font-size: 2.2rem;
+            font-weight: 900;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, var(--text-white), var(--text-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .pricing-description {
+            color: var(--text-gray);
+            margin-bottom: 40px;
+            font-size: 1.2rem;
+        }
+
+        .pricing-price {
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .price-original {
+            color: var(--text-gray);
+            font-size: 2rem;
+            text-decoration: line-through;
+            position: relative;
+        }
+
+        .price-current {
+            font-size: 5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--profit-green), var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+            text-shadow: 0 0 40px rgba(0, 255, 136, 0.3);
+        }
+
+        .price-currency {
+            font-size: 2rem;
+            color: var(--text-gray);
+            font-weight: 700;
+        }
+
+        .pricing-features {
+            list-style: none;
+            text-align: right;
+            max-width: 450px;
+            margin: 0 auto 50px;
+        }
+
+        .pricing-features li {
+            padding: 18px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            color: var(--text-light);
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .pricing-features li:hover {
+            color: var(--profit-green);
+            padding-right: 10px;
+        }
+
+        .pricing-features li::before {
+            content: '✓';
+            color: var(--profit-green);
+            font-weight: 900;
+            width: 30px;
+            height: 30px;
+            background: rgba(0, 255, 136, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+            border: 1px solid rgba(0, 255, 136, 0.3);
+        }
+
+        .payment-methods {
+            margin-top: 50px;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .payment-title {
+            color: var(--text-gray);
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+        }
+
+        .payment-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .payment-btn {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 18px 40px;
+            border-radius: 15px;
+            font-weight: 800;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            border: none;
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .payment-btn-crypto {
+            background: linear-gradient(135deg, #26a17b, #1e7e5e);
+            color: white;
+            box-shadow: 0 5px 20px rgba(38, 161, 123, 0.3);
+        }
+
+        .payment-btn-paypal {
+            background: linear-gradient(135deg, #0070ba, #005ea6);
+            color: white;
+            box-shadow: 0 5px 20px rgba(0, 112, 186, 0.3);
+        }
+
+        .payment-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .payment-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+        }
+
+        .payment-btn:hover::before {
+            left: 100%;
+        }
+
+        /* Telegram Section */
+        .telegram {
+            padding: 80px 30px;
+            position: relative;
+        }
+
+        .telegram-container {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 50px;
+            background: rgba(0, 136, 204, 0.05);
+            border: 2px solid rgba(0, 136, 204, 0.2);
+            border-radius: 30px;
+            backdrop-filter: blur(20px);
+            transition: all 0.4s ease;
+        }
+
+        .telegram-container:hover {
+            border-color: #0088cc;
+            box-shadow: 0 20px 50px rgba(0, 136, 204, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .telegram-text {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .telegram-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            background: linear-gradient(135deg, #0088cc, #0099e6);
+            color: white;
+            padding: 20px 50px;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: 900;
+            text-decoration: none;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 30px rgba(0, 136, 204, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .telegram-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .telegram-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(0, 136, 204, 0.4);
+        }
+
+        .telegram-btn:hover::before {
+            left: 100%;
+        }
+
+        /* Footer */
+        .footer {
+            background: rgba(10, 10, 15, 0.8);
+            padding: 60px 30px 30px;
+            border-top: 1px solid rgba(0, 255, 136, 0.1);
+            backdrop-filter: blur(20px);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-brand .logo {
+            margin-bottom: 25px;
+            display: inline-block;
+        }
+
+        .footer-brand p {
+            color: var(--text-gray);
+            line-height: 2;
+            font-size: 1.05rem;
+        }
+
+        .footer-links h4 {
+            color: var(--text-white);
+            margin-bottom: 25px;
+            font-size: 1.3rem;
+            font-weight: 800;
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer-links h4::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 0;
+            width: 40px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--profit-green), var(--accent-cyan));
+            border-radius: 2px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: var(--text-gray);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.05rem;
+        }
+
+        .footer-links a::before {
+            content: '→';
+            color: var(--profit-green);
+            opacity: 0;
+            transition: all 0.3s ease;
+            transform: translateX(-10px);
+        }
+
+        .footer-links a:hover {
+            color: var(--profit-green);
+            padding-right: 10px;
+        }
+
+        .footer-links a:hover::before {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-gray);
+            font-size: 1rem;
+        }
+
+        /* Scroll Animation Classes */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .slide-in-right {
+            opacity: 0;
+            transform: translateX(100px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .slide-in-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .slide-in-left {
+            opacity: 0;
+            transform: translateX(-100px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .slide-in-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .scale-in {
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .scale-in.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(5, 5, 5, 0.98);
+                flex-direction: column;
+                padding: 30px;
+                gap: 20px;
+                border-top: 1px solid rgba(0, 255, 136, 0.1);
+                backdrop-filter: blur(20px);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-cta {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero {
+                padding: 100px 20px 60px;
+            }
+
+            .hero-stats {
+                gap: 20px;
+            }
+
+            .stat-item {
+                padding: 15px 25px;
+                min-width: 140px;
+            }
+
+            .stat-number {
+                font-size: 2.5rem;
+            }
+
+            section {
+                padding: 80px 20px;
+            }
+
+            .about-container {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+
+            .features-grid,
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .countdown-item {
+                padding: 25px 30px;
+                min-width: 100px;
+            }
+
+            .countdown-value {
+                font-size: 3rem;
+            }
+
+            .pricing-card {
+                padding: 40px 25px;
+            }
+
+            .price-current {
+                font-size: 3.5rem;
+            }
+
+            .payment-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .payment-btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+
+            .offer-features {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--primary-black);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--profit-green), var(--accent-cyan));
+            border-radius: 6px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, var(--accent-cyan), var(--profit-green));
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-bg"></div>
+    <div class="particles" id="particles"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">QAS Figures</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about">عن البرنامج</a></li>
+                <li><a href="#features">المميزات</a></li>
+                <li><a href="#testimonials">النجاحات</a></li>
+                <li><a href="#offer">العرض</a></li>
+                <li><a href="#pricing">الأسعار</a></li>
+            </ul>
+            <a href="#pricing" class="nav-cta">سجل الآن</a>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-badge">انطلق نحو الاستقلال المالي</span>
+            <h1>
+                تعلم <span class="gradient-text">أسرار التداول الاحترافي</span><br>
+                وحقق أرباحاً متسقة مع الأسواق
+            </h1>
+            <p class="hero-subtitle">
+                انضم إلى أكاديمية QAS Figures واكتسب المهارات التي تحتاجها للتداول بثقة وتحقيق دخل إضافي من الأسواق المالية
+            </p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number" data-target="2500">+2500</span>
+                    <span class="stat-label">متدرب ناجح</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="95">+95%</span>
+                    <span class="stat-label">نسبة الرضا</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="12000">+12K</span>
+                    <span class="stat-label">صفقة رابحة</span>
+                </div>
+            </div>
+            <a href="#pricing" class="cta-button">سجل الآن وابدأ رحلتك</a>
+            <div class="hero-trust">
+                <span class="trust-text">موثوق من قبل متداولين من:</span>
+                <div class="trust-flags">
+                    <div class="trust-flag">🇸🇦</div>
+                    <div class="trust-flag">🇦🇪</div>
+                    <div class="trust-flag">🇰🇼</div>
+                    <div class="trust-flag">🇶🇦</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="about-container">
+            <div class="about-image-wrapper slide-in-right">
+                <div class="glow-border"></div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1642543492481-44e81e3914a7?w=600&h=500&fit=crop" alt="Trading Academy">
+                </div>
+            </div>
+            <div class="about-content slide-in-left">
+                <span class="section-label">عن البرنامج</span>
+                <h3>لماذا تختار أكاديمية QAS Figures؟</h3>
+                <p>
+                    نحن لا نقدم لك مجرد دورة تدريبية، بل نمنحك <strong>نظاماً متكاملاً</strong> للتداول الناجح. بعد سنوات من الخبرة في الأسواق المالية، قمنا بتطوير منهجية فريدة تجمع بين التحليل الفني الدقيق وإدارة رأس المال الذكية.
+                </p>
+                <p>
+                    برنامجنا مصمم ليأخذك من مستوى المبتدئين إلى الاحتراف، مع متابعة شخصية ودعم مستمر حتى تحقق استقلالك المالي.
+                </p>
+                <ul class="about-features">
+                    <li>منهجية تداول مثبتة مع نتائج حقيقية</li>
+                    <li>متابعة يومية وغرفة تحليلات مباشرة</li>
+                    <li>مجتمع داعم من المتداولين الناجحين</li>
+                    <li>تحديثات مستمرة واستراتيجيات جديدة</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="section-header animate-on-scroll">
+            <span class="section-label">مميزات الدورة</span>
+            <h2 class="section-title">كل ما تحتاجه للنجاح في التداول</h2>
+            <p class="section-subtitle">دورة شاملة تغطي جميع جوانب التداول الاحترافي</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card scale-in">
+                <div class="feature-icon">📊</div>
+                <h3>التحليل الفني المتقدم</h3>
+                <p>تعلم قراءة الرسوم البيانية باحترافية، وتحديد نقاط الدخول والخروج بدقة عالية باستخدام أقوى الأدوات والمؤشرات</p>
+            </div>
+            <div class="feature-card scale-in">
+                <div class="feature-icon">🎯</div>
+                <h3>إدارة المخاطر والرأسمال</h3>
+                <p>احمِ رأس مالك وتعلم كيفية توزيعه بذكاء لتحقيق أقصى عائد مع أقل مخاطر ممكنة</p>
+            </div>
+            <div class="feature-card scale-in">
+                <div class="feature-icon">🧠</div>
+                <h3>علم النفس التداولي</h3>
+                <p>تغلب على مشاعر الخوف والطمع، وطور عقلية المتداول الناجح الذي يتخذ قراراته بهدوء ومنطق</p>
+            </div>
+            <div class="feature-card scale-in">
+                <div class="feature-icon">📱</div>
+                <h3>غرفة التداول المباشر</h3>
+                <p>انضم إلى جلسات تداول يومية مع المدربين، وشاهد التحليلات لحظة بلحظة</p>
+            </div>
+            <div class="feature-card scale-in">
+                <div class="feature-icon">📚</div>
+                <h3>مكتبة فيديوهات تعليمية</h3>
+                <p>أكثر من 50 ساعة من المحتوى التعليمي عالي الجودة متاح لك مدى الحياة</p>
+            </div>
+            <div class="feature-card scale-in">
+                <div class="feature-icon">🏆</div>
+                <h3>شهادة إتمام معتمدة</h3>
+                <p>احصل على شهادة معتمدة تثبت مهاراتك وتؤهلك للعمل في مجال التداول الاحترافي</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="section-header animate-on-scroll">
+            <span class="section-label">آراء الطلاب</span>
+            <h2 class="section-title">قصص نجاح من واقع التجربة</h2>
+            <p class="section-subtitle">انضم إلى آلاف المتداولين الذين غيروا حياتهم معنا</p>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card animate-on-scroll">
+                <p class="testimonial-text">
+                    قبل QAS Figures كنت أخسر باستمرار ولا أعرف السبب. بعد إكمال الدورة، أصبحت أرى الأسواق بعين مختلفة تماماً. الآن أحقق أرباحاً شهرية ثابتة تتجاوز راتبي!
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">أ</div>
+                    <div class="author-info">
+                        <h4>أحمد العتيبي</h4>
+                        <span>متداول محترف</span>
+                    </div>
+                </div>
+                <div class="testimonial-profit">
+                    <span class="profit-label">الربح الشهري:</span>
+                    <span class="profit-value">+8,500 ريال</span>
+                </div>
+            </div>
+            <div class="testimonial-card animate-on-scroll">
+                <p class="testimonial-text">
+                    الدورة غيرت مفهومي تماماً عن التداول. المتابعة اليومية والدعم المستمر من الفريق كانا السر في نجاحي. أنصح كل من يريد التداول جدياً بالانضمام فوراً.
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">ف</div>
+                    <div class="author-info">
+                        <h4>فاطمة الزهراء</h4>
+                        <span>متداولة منذ 6 أشهر</span>
+                    </div>
+                </div>
+                <div class="testimonial-profit">
+                    <span class="profit-label">الربح الشهري:</span>
+                    <span class="profit-value">+12,000 ريال</span>
+                </div>
+            </div>
+            <div class="testimonial-card animate-on-scroll">
+                <p class="testimonial-text">
+                    جربت عدة دورات من قبل لكن QAS Figures كانت مختلفة تماماً. المنهجية العلمية والتطبيق العملي جعلاني أتداول بثقة كبيرة. شكراً لفريق العمل الرائع!
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">م</div>
+                    <div class="author-info">
+                        <h4>محمد السالم</h4>
+                        <span>متداول منذ سنة</span>
+                    </div>
+                </div>
+                <div class="testimonial-profit">
+                    <span class="profit-label">الربح الشهري:</span>
+                    <span class="profit-value">+15,200 ريال</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Offer Section -->
+    <section class="offer" id="offer">
+        <div class="offer-container animate-on-scroll">
+            <span class="offer-badge">⏰ عرض محدود الوقت</span>
+            <h2 class="offer-title">خصم 50% لفترة محدودة فقط!</h2>
+            <p class="offer-subtitle">سجل الآن واحصل على الخصم قبل انتهاء العد التنازلي</p>
+            <div class="countdown" id="countdown">
+                <div class="countdown-item">
+                    <span class="countdown-value" id="days">03</span>
+                    <span class="countdown-label">أيام</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-value" id="hours">14</span>
+                    <span class="countdown-label">ساعات</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-value" id="minutes">35</span>
+                    <span class="countdown-label">دقائق</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-value" id="seconds">42</span>
+                    <span class="countdown-label">ثواني</span>
+                </div>
+            </div>
+            <div class="offer-features">
+                <span class="offer-feature">وصول مدى الحياة</span>
+                <span class="offer-feature">ضمان استعادة المال</span>
+                <span class="offer-feature">دعم فني 24/7</span>
+            </div>
+            <a href="#pricing" class="cta-button">احصل على العرض الآن</a>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing" id="pricing">
+        <div class="section-header animate-on-scroll">
+            <span class="section-label">الأسعار</span>
+            <h2 class="section-title">اختر خطتك وابدأ رحلتك</h2>
+            <p class="section-subtitle">استثمارك في تعلم التداول هو أول خطوة نحو الحرية المالية</p>
+        </div>
+        <div class="pricing-container animate-on-scroll">
+            <div class="pricing-card">
+                <div class="popular-tag"></div>
+                <h3 class="pricing-name">البرنامج الشامل</h3>
+                <p class="pricing-description">كل ما تحتاجه لتصبح متداولاً محترفاً</p>
+                <div class="pricing-price">
+                    <span class="price-original">1,997 ريال</span>
+                    <span class="price-current">997</span>
+                    <span class="price-currency">ريال</span>
+                </div>
+                <ul class="pricing-features">
+                    <li>50+ ساعة فيديو تعليمي</li>
+                    <li>غرفة تداول مباشر يومية</li>
+                    <li>مجموعة خاصة على Telegram</li>
+                    <li>متابعة شخصية مع المدربين</li>
+                    <li>تحديثات واستراتيجيات جديدة</li>
+                    <li>شهادة إتمام معتمدة</li>
+                    <li>ضمان استعادة المال لمدة 30 يوماً</li>
+                </ul>
+                <a href="#" class="cta-button" onclick="showPaymentMessage(event)">انضم الآن</a>
+                <div class="payment-methods">
+                    <p class="payment-title">طرق الدفع المتاحة</p>
+                    <div class="payment-buttons">
+                        <button class="payment-btn payment-btn-crypto" onclick="showPaymentMessage(event)">
+                            <span>₿</span>
+                            <span>الدفع بالعملات الرقمية (USDT)</span>
+                        </button>
+                        <button class="payment-btn payment-btn-paypal" onclick="showPaymentMessage(event)">
+                            <span>P</span>
+                            <span>الدفع عبر PayPal</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Telegram Section -->
+    <section class="telegram">
+        <div class="telegram-container animate-on-scroll">
+            <p class="telegram-text">لديك استفسار؟ تواصل معنا مباشرة على التلجرام</p>
+            <a href="https://t.me/QASFigures" class="telegram-btn" target="_blank">
+                <span>✈️</span>
+                <span>تواصل معنا عبر Telegram</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a href="#" class="logo">QAS Figures</a>
+                <p>أكاديمية متخصصة في تعليم التداول الاحترافي، نساعدك على تحقيق استقلالك المالي من خلال الأسواق المالية.</p>
+            </div>
+            <div class="footer-links">
+                <h4>روابط سريعة</h4>
+                <ul>
+                    <li><a href="#about">عن البرنامج</a></li>
+                    <li><a href="#features">مميزات الدورة</a></li>
+                    <li><a href="#testimonials">آراء الطلاب</a></li>
+                    <li><a href="#pricing">الأسعار</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>تواصل معنا</h4>
+                <ul>
+                    <li><a href="mailto:info@qasfigures.com">info@qasfigures.com</a></li>
+                    <li><a href="https://t.me/QASFigures">@QASFigures</a></li>
+                    <li><a href="#">Telegram Channel</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 QAS Figures. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Create particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 30; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 15 + 's';
+            particle.style.animationDuration = (10 + Math.random() * 10) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileMenuBtn.textContent = navLinks.classList.contains('active') ? '✕' : '☰';
+        });
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileMenuBtn.textContent = '☰';
+            });
+        });
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Countdown Timer
+        function updateCountdown() {
+            const now = new Date();
+            const target = new Date();
+            target.setDate(target.getDate() + 3);
+            target.setHours(23, 59, 59, 999);
+
+            const diff = target - now;
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Scroll Animation Observer
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll, .slide-in-right, .slide-in-left, .scale-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Payment button message
+        function showPaymentMessage(event) {
+            event.preventDefault();
+            alert('سيتم توجيهك إلى صفحة الدفع قريباً. للاستفسار تواصل معنا عبر التلجرام.');
+        }
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Counter animation
+        const counters = document.querySelectorAll('.stat-number');
+        const animateCounter = (counter) => {
+            const target = parseInt(counter.getAttribute('data-target'));
+            const duration = 2000;
+            const step = target / (duration / 16);
+            let current = 0;
+
+            const updateCounter = () => {
+                current += step;
+                if (current < target) {
+                    counter.textContent = '+' + Math.floor(current).toLocaleString();
+                    requestAnimationFrame(updateCounter);
+                } else {
+                    counter.textContent = '+' + target.toLocaleString();
+                }
+            };
+
+            updateCounter();
+        };
+
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !entry.target.classList.contains('counted')) {
+                    entry.target.classList.add('counted');
+                    animateCounter(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        counters.forEach(counter => counterObserver.observe(counter));
+    </script>
+</body>
+</html>
